@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nuevos Productos - Elegante Moda</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👑</text></svg>">
+
+    <style>
+        /* Variables y reset */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #e74c3c;
+            --accent-color: #ecf0f1;
+            --gold-color: #d4af37;
+            --text-dark: #2c3e50;
+            --text-light: #ffffff;
+            --transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Playfair Display', 'Segoe UI', serif;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #fefefe;
+            color: var(--text-dark);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+        
+        /* Header elegante */
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            color: var(--text-light);
+            padding: 1.2rem 2rem;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        header.hidden {
+            transform: translateY(-100%);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            letter-spacing: 1px;
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            color: var(--gold-color);
+            font-size: 1.8rem;
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 2rem;
+            position: relative;
+        }
+        
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            font-size: 1.05rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .nav-links a:hover {
+            color: var(--gold-color);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--gold-color);
+            transition: var(--transition);
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .nav-icons {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .nav-icons i {
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .nav-icons i:hover {
+            color: var(--gold-color);
+            transform: scale(1.1);
+        }
+        
+        /* MENÚ HAMBURGUESA CORREGIDO - AHORA FUNCIONA EN TODOS LOS DISPOSITIVOS MÓVILES */
+        .menu-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .menu-toggle span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+        
+        /* Botón de inicio elegante - COMPORTAMIENTO DUAL */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 40px;
+            right: 40px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            color: var(--text-light);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            transition: var(--transition);
+            z-index: 999;
+            opacity: 1;
+            visibility: visible;
+            border: 2px solid var(--gold-color);
+        }
+        
+        .scroll-to-top.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+        }
+        
+        .scroll-to-top:hover {
+            background: linear-gradient(135deg, var(--gold-color) 0%, #c19b2c 100%);
+            color: var(--text-dark);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        /* Tooltip para el botón */
+        .scroll-to-top::after {
+            content: 'Inicio / Volver al inicio';
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1000;
+        }
+        
+        .scroll-to-top:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        /* Efecto de pulso */
+        @keyframes pulse-gold {
+            0%, 100% {
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+            }
+        }
+        
+        .scroll-to-top {
+            animation: pulse-gold 3s infinite;
+        }
+        
+        .scroll-to-top:hover {
+            animation: none;
+        }
+        
+        /* Hero Section con efecto parallax */
+        .hero {
+            height: 100vh;
+            background: 
+                linear-gradient(135deg, rgba(44, 62, 80, 0.7) 0%, rgba(26, 37, 48, 0.8) 100%),
+                url('https://images.unsplash.com/photo-1469334031218-e382a71b716b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding: 0 2rem;
+            position: relative;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: linear-gradient(transparent, #fefefe);
+            z-index: 1;
+        }
+        
+        .hero-content {
+            max-width: 900px;
+            z-index: 2;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 1px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--gold-color) 0%, #c19b2c 100%);
+            color: var(--text-dark);
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            letter-spacing: 1px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold-color);
+            color: var(--gold-color);
+            margin-left: 1rem;
+        }
+        
+        .btn-outline:hover {
+            background: var(--gold-color);
+            color: var(--text-dark);
+        }
+        
+        /* Sección de nuevos productos */
+        .new-products {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background-color: var(--gold-color);
+        }
+        
+        .section-title p {
+            color: #666;
+            max-width: 700px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            z-index: 2;
+        }
+        
+        .product-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            transition: var(--transition);
+        }
+        
+        .product-card:hover .product-img {
+            transform: scale(1.05);
+        }
+        
+        .product-content {
+            padding: 1.8rem;
+            text-align: center;
+        }
+        
+        .product-content h3 {
+            margin-bottom: 0.8rem;
+            color: var(--primary-color);
+            font-size: 1.4rem;
+        }
+        
+        .product-content p {
+            color: #777;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+        
+        .price {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 1.2rem 0;
+        }
+        
+        .current-price {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-right: 1rem;
+        }
+        
+        .old-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: 1.2rem;
+        }
+        
+        /* Sección de colección exclusiva */
+        .exclusive-collection {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+            padding: 6rem 2rem;
+            color: var(--text-light);
+            text-align: center;
+        }
+        
+        .exclusive-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .exclusive-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .exclusive-content h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold-color);
+        }
+        
+        .exclusive-content p {
+            font-size: 1.3rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.9;
+        }
+        
+        /* Footer elegante */
+        footer {
+            background-color: var(--text-dark);
+            color: var(--text-light);
+            padding: 4rem 2rem 2rem;
+        }
+        
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 1.8rem;
+            color: var(--gold-color);
+            font-size: 1.4rem;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 1rem;
+        }
+        
+        .footer-links a {
+            color: #ccc;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-links a i {
+            margin-right: 10px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        .footer-links a:hover {
+            color: var(--gold-color);
+            padding-left: 5px;
+        }
+        
+        .social-icons {
+            display: flex;
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        
+        .social-icons a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--text-light);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-icons a:hover {
+            background-color: var(--gold-color);
+            color: var(--text-dark);
+            transform: translateY(-5px);
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        .separator {
+            margin: 0 10px;
+            color: #666;
+        }
+        
+        .legal-links a {
+            color: var(--gold-color) !important;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+        
+        .legal-links a:hover {
+            color: white !important;
+            text-decoration: underline;
+        }
+        
+        /* ============================
+           RESPONSIVE DESIGN CORREGIDO
+           ============================ */
+
+        /* CORRECCIÓN PRINCIPAL: Menú hamburguesa para todos los dispositivos móviles */
+        @media (max-width: 1024px) {
+            .menu-toggle {
+                display: flex;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: linear-gradient(135deg, var(--primary-color) 0%, #1a2530 100%);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 80px 1.5rem 2rem;
+                transition: right 0.3s ease;
+                z-index: 1000;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+                overflow-y: auto;
+            }
+            
+            .nav-links.active {
+                right: 0;
+            }
+            
+            .nav-links li {
+                margin: 0 0 1rem 0;
+                width: 100%;
+                opacity: 0;
+                transform: translateX(30px);
+                transition: all 0.3s ease;
+            }
+            
+            .nav-links.active li {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            .nav-links li:nth-child(1) { transition-delay: 0.1s; }
+            .nav-links li:nth-child(2) { transition-delay: 0.15s; }
+            .nav-links li:nth-child(3) { transition-delay: 0.2s; }
+            .nav-links li:nth-child(4) { transition-delay: 0.25s; }
+            .nav-links li:nth-child(5) { transition-delay: 0.3s; }
+            
+            .nav-links a {
+                font-size: 0.95rem;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+            
+            .nav-links a:after {
+                display: none;
+            }
+            
+            .nav-links a:hover {
+                padding-left: 10px;
+                border-bottom-color: var(--gold-color);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .scroll-to-top {
+                bottom: 25px;
+                right: 25px;
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+            }
+            
+            .scroll-to-top::after {
+                font-size: 0.7rem;
+                bottom: 60px;
+                right: -10px;
+            }
+            
+            .btn-container {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .btn-outline {
+                margin-left: 0;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .scroll-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .exclusive-content h2 {
+                font-size: 2.2rem;
+            }
+            
+            .exclusive-content p {
+                font-size: 1.1rem;
+            }
+            
+            .nav-links {
+                width: 250px;
+                padding: 70px 1rem 2rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.9rem;
+                padding: 8px 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.4rem;
+                margin-right: 8px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .nav-links {
+                width: 220px;
+                padding: 60px 0.8rem 2rem;
+            }
+            
+            .nav-links a {
+                font-size: 0.85rem;
+                padding: 6px 0;
+            }
+        }
+
+        /* Modo landscape en móviles */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .nav-links {
+                padding-top: 60px;
+                overflow-y: auto;
+            }
+            
+            .nav-links li {
+                margin-bottom: 0.6rem;
+            }
+            
+            .nav-links a {
+                padding: 6px 0;
+                font-size: 0.85rem;
+            }
+            
+            .hero {
+                height: 80vh;
+            }
+        }
+
+        /* Pantallas muy grandes */
+        @media (min-width: 1600px) {
+            .nav-links li {
+                margin-left: 2.5rem;
+            }
+            
+            .nav-links a {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Prevenir zoom en inputs en iOS */
+        @media screen and (max-width: 768px) {
+            input, select, textarea {
+                font-size: 16px;
+            }
+        }
+
+        /* Mejoras de rendimiento para animaciones */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header con navegación -->
+    <header id="main-header">
+        <nav>
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>ÉLITE MODA</span>
+            </div>
+            
+            <!-- Menú Hamburguesa CORREGIDO - AHORA FUNCIONA EN TODOS LOS DISPOSITIVOS MÓVILES -->
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+            
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#new-products">Nuevos Productos</a></li>
+                <li><a href="#exclusive">Colección Exclusiva</a></li>
+                <li><a href="Nosotros.html">Nosotros</a></li>
+                <li><a href="https://wa.me/+584163034250" target="_blank">Contacto</a></li>
+            </ul>
+            
+            <div class="nav-icons">
+                <i class="fas fa-search"></i>
+                <i class="fas fa-shopping-bag"></i>
+                <i class="fas fa-user"></i>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Botón de inicio con COMPORTAMIENTO DUAL -->
+    <button class="scroll-to-top" id="scrollToTop">
+        <i class="fas fa-home"></i>
+    </button>
+
+    <!-- Sección Hero -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Nueva Colección 2025</h1>
+            <p>Descubre las últimas tendencias en moda con nuestra exclusiva selección de nuevos productos. Elegancia, estilo y calidad en cada prenda.</p>
+            <div class="btn-container">
+                <a href="#new-products" class="btn">Explorar Colección</a>
+                <a href="index.html" class="btn btn-outline">Volver a la Tienda</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Nuevos Productos -->
+    <section class="new-products" id="new-products">
+        <div class="section-title">
+            <h2>Nuevos Productos</h2>
+            <p>Descubre nuestra selección de las últimas tendencias en moda para esta temporada</p>
+        </div>
+        
+        <div class="products-grid">
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Vestido Elegante Negro</h3>
+                    <p>Vestido de noche con detalles en encaje y corte perfecto para ocasiones especiales.</p>
+                    <div class="price">
+                        <span class="current-price">$89.99</span>
+                        <span class="old-price">$129.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Blazer de Lujo</h3>
+                    <p>Blazer elegante en tono azul marino, perfecto para looks formales y casuales.</p>
+                    <div class="price">
+                        <span class="current-price">$119.99</span>
+                        <span class="old-price">$159.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1586790170083-2f9ceadc732d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Falda Plisada</h3>
+                    <p>Falda midi plisada en tono beige, ideal para crear looks sofisticados y modernos.</p>
+                    <div class="price">
+                        <span class="current-price">$65.99</span>
+                        <span class="old-price">$89.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1576566588028-4147f3842f27?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Top de Seda</h3>
+                    <p>Top elegante de seda natural con detalles delicados y corte favorecedor.</p>
+                    <div class="price">
+                        <span class="current-price">$45.99</span>
+                        <span class="old-price">$59.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Pantalón Wide Leg</h3>
+                    <p>Pantalón de corte wide leg en tela fluida, perfecto para looks modernos y cómodos.</p>
+                    <div class="price">
+                        <span class="current-price">$79.99</span>
+                        <span class="old-price">$99.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+            
+            <div class="product-card">
+                <div class="product-badge">Nuevo</div>
+                <div class="product-img" style="background-image: url('https://images.unsplash.com/photo-1582418702059-97ebafb35d09?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80');"></div>
+                <div class="product-content">
+                    <h3>Abrigo Trench</h3>
+                    <p>Abrigo trench clásico en color camel, imprescindible para días frescos con estilo.</p>
+                    <div class="price">
+                        <span class="current-price">$149.99</span>
+                        <span class="old-price">$199.99</span>
+                    </div>
+                    <a href="#" class="btn">Añadir al Carrito</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Colección Exclusiva -->
+    <section class="exclusive-collection" id="exclusive">
+        <div class="exclusive-container">
+            <div class="exclusive-content">
+                <h2>Colección Exclusiva</h2>
+                <p>Descubre nuestra línea limitada de prendas diseñadas con los mejores materiales y acabados de lujo. Piezas únicas para ocasiones especiales.</p>
+                <a href="ColeccionExclusiva.html" class="btn">Ver Colección</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h3>ÉLITE MODA</h3>
+                <p>Tu destino para la moda elegante y sofisticada. Ofrecemos las últimas tendencias con calidad excepcional y estilo incomparable.</p>
+                <div class="social-icons">
+                    <a href="https://www.facebook.com/@yennibel.camino/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/yencava/" target="_blank"><i class="fab fa-instagram"></i></a>
+                    <a href="https://www.threads.net/tu_usuario" class="social-link threads-btn" target="_blank"><i class="fa-brands fa-threads"></i></a>                   
+                    <a href="https://www.pinterest.com/@tu_usuario/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
+                    <a href="https://wa.me/5804163034250" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>                   
+                </div>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Enlaces Rápidos</h3>
+                <ul class="footer-links">
+                    <li><a href="index.html"><i class="fas fa-chevron-right"></i> Inicio</a></li>
+                    <li><a href="#new-products"><i class="fas fa-chevron-right"></i> Nuevos Productos</a></li>
+                    <li><a href="#exclusive"><i class="fas fa-chevron-right"></i> Colección Exclusiva</a></li>
+                    <li><a href="ofertas.html"><i class="fas fa-chevron-right"></i> Ofertas Especiales</a></li>
+                    <li><a href="Colecciones.html"><i class="fas fa-chevron-right"></i> Colecciones</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Servicio al Cliente</h3>
+                <ul class="footer-links">
+                    <li><a href="https://wa.me/+584163034250" target="_blank"><i class="fas fa-chevron-right"></i> Contacto</a></li>
+                    <li><a href="PregunFrec.html"><i class="fas fa-chevron-right"></i> Preguntas Frecuentes</a></li>
+                    <li><a href="EnviosyDevoluc.html"><i class="fas fa-chevron-right"></i> Envíos y Devoluciones</a></li>
+                    <li><a href="guiadetallas.html"><i class="fas fa-chevron-right"></i> Guía de Tallas</a></li>
+                    <li><a href="TerminosyCondiciones.html"><i class="fas fa-chevron-right"></i> Términos y Condiciones</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Contacto</h3>
+                <ul class="footer-links">
+                    <li><a href="#"><i class="fas fa-map-marker-alt"></i> Av. Principal 123, Ciudad</a></li>
+                    <li><a href="#"><i class="fas fa-phone"></i> +1 234 567 890</a></li>
+                    <li><a href="#"><i class="fas fa-envelope"></i> info@elegantemoda.com</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Lunes a Viernes: 9am - 8pm</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="copyright">
+            <p>&copy; 2023 ÉLITE MODA. Todos los derechos reservados.</p>
+            <div class="legal-links">
+                <a href="PoliticadePrivacidad.html">Política de Privacidad</a>
+                <span class="separator">|</span>
+                <a href="TerminosyCondiciones.html">Términos y Condiciones</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Control del menú hamburguesa
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navLinks = document.getElementById('navLinks');
+            const body = document.body;
+
+            // Alternar menú
+            menuToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navLinks.classList.toggle('active');
+                body.style.overflow = navLinks.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            navLinks.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', function() {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.style.overflow = '';
+                });
+            });
+
+            // Cerrar menú al hacer clic fuera
+            document.addEventListener('click', function(event) {
+                if (!event.target.closest('nav') && navLinks.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.style.overflow = '';
+                }
+            });
+
+            // Cerrar menú con tecla Escape
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && navLinks.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.style.overflow = '';
+                }
+            });
+
+            // Botón que se oculta al detectar scroll y se muestra cuando termina
+            let lastScrollTop = 0;
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            let scrollTimeout;
+            let isScrolling = false;
+            
+            window.addEventListener('scroll', function() {
+                let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                // Detectar si el usuario está haciendo scroll
+                isScrolling = true;
+                
+                // Ocultar el botón mientras se hace scroll
+                scrollToTopBtn.classList.add('hidden');
+                
+                // Detectar cuando el scroll se detiene completamente
+                clearTimeout(scrollTimeout);
+                scrollTimeout = setTimeout(function() {
+                    isScrolling = false;
+                    // Mostrar el botón cuando el scroll se detiene
+                    scrollToTopBtn.classList.remove('hidden');
+                }, 350);
+                
+                lastScrollTop = scrollTop;
+            });
+            
+            // Botón con doble función
+            scrollToTopBtn.addEventListener('click', function() {
+                const currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (currentScrollPosition === 0) {
+                    // Si estamos en la parte superior, ir al index.html
+                    window.location.href = 'index.html';
+                } else {
+                    // Si no, hacer scroll to top
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preguntas Frecuentes - Moda Casual e Íntima | ÉLITE MODA</title>
+    
+    <!-- Meta Description para SEO -->
+    <meta name="description" content="ÉLITE MODA - Preguntas frecuentes sobre nuestra ropa casual e íntima. Encuentra respuestas sobre tallas, materiales, envíos y más.">
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#6a11cb">
+    
+    <!-- Open Graph para Redes Sociales -->
+    <meta property="og:title" content="Preguntas Frecuentes - ÉLITE MODA">
+    <meta property="og:description" content="Encuentra respuestas sobre tallas, materiales, envíos y cuidado de tu ropa casual e íntima">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-dominio.com/faq.html">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding-top: 80px; /* Para compensar el header fijo */
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Mejorado */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            z-index: 1001;
+        }
+        
+        .logo i {
+            margin-right: 12px;
+            color: #ffdd59;
+            font-size: 2rem;
+            transition: transform 0.3s ease;
+        }
+        
+        .logo:hover i {
+            transform: rotate(-15deg);
+        }
+        
+        /* Navegación Mejorada */
+        nav {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+        }
+        
+        nav ul li {
+            position: relative;
+        }
+        
+        nav ul li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 12px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            display: block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        nav ul li a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+        
+        nav ul li a:hover::before {
+            left: 100%;
+        }
+        
+        nav ul li a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        nav ul li a:active {
+            transform: translateY(0);
+        }
+        
+        /* Menú Mobile Mejorado */
+        .mobile-menu-btn {
+            display: none;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: white;
+            font-size: 1.3rem;
+            cursor: pointer;
+            padding: 10px 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            z-index: 1001;
+        }
+        
+        .mobile-menu-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.05);
+        }
+        
+        .mobile-menu-btn.active {
+            background: rgba(255, 255, 255, 0.25);
+            transform: rotate(90deg);
+        }
+        
+        /* Navegación Interna */
+        .internal-nav {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 80px;
+            z-index: 999;
+            margin-bottom: 30px;
+        }
+        
+        .internal-nav-links {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .internal-nav-link {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-decoration: none;
+            color: #333;
+            padding: 15px 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+            background: #f8f9fa;
+            min-width: 100px;
+        }
+        
+        .internal-nav-link:hover {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(106, 17, 203, 0.3);
+        }
+        
+        .internal-nav-link i {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        
+        .internal-nav-link span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        
+        /* Selector móvil para categorías */
+        .mobile-category-selector {
+            display: none;
+            margin: 20px 0;
+        }
+        
+        .mobile-category-selector select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #6a11cb;
+            border-radius: 10px;
+            background: white;
+            font-size: 1rem;
+            color: #333;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        /* FAQ Section */
+        .faq-section {
+            padding: 50px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+            color: #333;
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(to right, #6a11cb, #2575fc);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .faq-item {
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            scroll-margin-top: 100px; /* Para navegación suave */
+        }
+        
+        .faq-item:hover {
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .faq-question {
+            padding: 20px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        
+        .faq-answer {
+            padding: 0 20px;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+        }
+        
+        .faq-item.active .faq-answer {
+            padding: 0 20px 20px;
+            max-height: 500px;
+        }
+        
+        .faq-item.active .faq-question i {
+            transform: rotate(180deg);
+        }
+        
+        /* Botones flotantes - Z-INDEX CORREGIDO */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 10000; /* Mayor que cualquier otro elemento */
+        }
+
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 10001; /* Cada botón individual también */
+        }
+
+        .floating-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .floating-button:hover::before {
+            transform: scale(1);
+        }
+
+        .floating-button i {
+            font-size: 1.5rem;
+            color: white;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-button:hover i {
+            transform: scale(1.2);
+        }
+
+        .floating-button span {
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 10002; /* Tooltip con mayor z-index */
+        }
+
+        .floating-button:hover span {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Botón de inicio mejorado */
+        .back-to-top {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            border: 2px solid white;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) rotate(5deg);
+            box-shadow: 0 12px 25px rgba(106, 17, 203, 0.4);
+        }
+
+        /* Botón de WhatsApp con efecto intermitente */
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            animation: pulse-whatsapp 2s infinite;
+            position: relative;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7), 0 0 0 10px rgba(37, 211, 102, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            }
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6), 0 0 0 15px rgba(37, 211, 102, 0.1);
+            animation: none;
+        }
+
+        /* Botón de llamadas */
+        .call-button {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+        }
+
+        .call-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.4);
+        }
+
+        /* Estados de visibilidad */
+        .floating-button.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .floating-button.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        
+        /* Footer */
+        footer {
+            background: #333;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-section h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 3px;
+            background: #6a11cb;
+        }
+        
+        .footer-section p, .footer-section a {
+            color: #bbb;
+            margin-bottom: 10px;
+            display: block;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-section a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: #444;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background: #6a11cb;
+            transform: translateY(-3px);
+        }
+        
+        /* Copyright centrado */
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+            margin-top: 30px;
+        }
+
+        .legal-links {
+            margin-top: 0.5rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .legal-links a {
+            color: #c19a6b !important;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .legal-links a:hover {
+            color: white !important;
+            text-decoration: underline;
+        }
+
+        .separator {
+            color: #666;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            nav ul {
+                gap: 2px;
+            }
+            
+            nav ul li a {
+                padding: 10px 16px;
+                font-size: 0.95rem;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .internal-nav-links {
+                gap: 10px;
+            }
+            
+            .internal-nav-link {
+                min-width: 90px;
+                padding: 12px 15px;
+            }
+            
+            .floating-buttons {
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                z-index: 10001;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .header-content {
+                flex-wrap: wrap;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-20px);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            
+            nav.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 20px;
+                gap: 0;
+            }
+            
+            nav ul li {
+                margin: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+            
+            nav ul li a {
+                padding: 15px 20px;
+                border-radius: 10px;
+                margin: 2px 0;
+                display: flex;
+                align-items: center;
+                transition: all 0.3s ease;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateX(10px);
+            }
+            
+            nav ul li a::before {
+                display: none;
+            }
+            
+            .internal-nav {
+                display: none;
+            }
+            
+            .mobile-category-selector {
+                display: block;
+            }
+            
+            .hero {
+                padding: 80px 20px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .faq-question {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 55px;
+                height: 55px;
+                z-index: 10001;
+            }
+            
+            .floating-button span {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                right: 65px;
+            }
+            
+            .footer-section {
+                flex: 0 0 50%;
+                margin-bottom: 30px;
+            }
+            
+            @keyframes pulse-whatsapp {
+                0% {
+                    transform: scale(1);
+                    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+                }
+                50% {
+                    transform: scale(1.08);
+                    box-shadow: 0 4px 18px rgba(37, 211, 102, 0.7), 0 0 0 8px rgba(37, 211, 102, 0.2);
+                }
+                100% {
+                    transform: scale(1);
+                    box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+                }
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding-top: 65px;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .logo i {
+                font-size: 1.7rem;
+            }
+            
+            .mobile-menu-btn {
+                padding: 8px 10px;
+                font-size: 1.1rem;
+            }
+            
+            .hero {
+                padding: 60px 15px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero p {
+                font-size: 0.95rem;
+            }
+            
+            .faq-section {
+                padding: 30px 0;
+            }
+            
+            .section-title {
+                font-size: 1.5rem;
+                margin-bottom: 30px;
+            }
+            
+            .faq-question {
+                padding: 12px 15px;
+                font-size: 0.95rem;
+            }
+            
+            .faq-answer {
+                padding: 0 15px;
+                font-size: 0.9rem;
+            }
+            
+            .faq-item.active .faq-answer {
+                padding: 0 15px 15px;
+            }
+            
+            .floating-buttons {
+                bottom: 15px;
+                right: 15px;
+                gap: 10px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 50px;
+                height: 50px;
+                z-index: 10001;
+            }
+            
+            .floating-button i {
+                font-size: 1.3rem;
+            }
+            
+            .floating-button span {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+                right: 60px;
+            }
+            
+            .footer-section {
+                flex: 0 0 100%;
+                text-align: center;
+            }
+            
+            .footer-section h3:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+            
+            .copyright p {
+                margin-bottom: 0.5rem;
+            }
+            
+            .legal-links {
+                flex-direction: column;
+                gap: 5px;
+            }
+            
+            .separator {
+                display: none;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .container {
+                padding: 0 10px;
+            }
+            
+            .logo {
+                font-size: 1.3rem;
+            }
+            
+            .logo i {
+                font-size: 1.5rem;
+            }
+            
+            .hero {
+                padding: 50px 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .hero p {
+                font-size: 0.9rem;
+            }
+            
+            .faq-question {
+                padding: 10px 12px;
+                font-size: 0.9rem;
+            }
+            
+            .floating-buttons {
+                bottom: 10px;
+                right: 10px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 45px;
+                height: 45px;
+                z-index: 10001;
+            }
+            
+            .floating-button i {
+                font-size: 1.2rem;
+            }
+            
+            .floating-button span {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                right: 50px;
+            }
+        }
+
+        /* ORIENTACIÓN HORIZONTAL */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .mobile-menu-btn {
+                display: block !important;
+                position: absolute;
+                top: 50%;
+                right: 20px;
+                transform: translateY(-50%);
+            }
+            
+            nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+                border-top: 1px solid rgba(255, 255, 255, 0.1);
+                opacity: 0;
+                visibility: hidden;
+                transform: translateY(-20px);
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            }
+            
+            nav.active {
+                opacity: 1;
+                visibility: visible;
+                transform: translateY(0);
+            }
+            
+            nav ul {
+                flex-direction: column;
+                padding: 15px;
+                gap: 0;
+            }
+            
+            nav ul li {
+                margin: 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            
+            nav ul li:last-child {
+                border-bottom: none;
+            }
+            
+            nav ul li a {
+                padding: 12px 15px;
+                border-radius: 8px;
+                margin: 2px 0;
+                display: flex;
+                align-items: center;
+                transition: all 0.3s ease;
+                font-size: 0.9rem;
+            }
+            
+            nav ul li a:hover {
+                background: rgba(255, 255, 255, 0.2);
+                transform: translateX(10px);
+            }
+            
+            header {
+                padding: 10px 0;
+            }
+            
+            body {
+                padding-top: 60px;
+            }
+            
+            .logo {
+                font-size: 1.4rem;
+            }
+            
+            .logo i {
+                font-size: 1.6rem;
+            }
+            
+            .internal-nav {
+                display: none;
+            }
+            
+            .mobile-category-selector {
+                display: block;
+            }
+            
+            .floating-buttons {
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                z-index: 10001;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header Mejorado -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-crown"></i>
+                    <span>ÉLITE MODA</span>
+                </div>
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav id="mainNav">
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                        <li><a href="Colecciones.html"><i class="fas fa-shopping-bag"></i> Productos</a></li>
+                        <li><a href="nuevosprod.html"><i class="fas fa-star"></i> Novedades</a></li>
+                        <li><a href="ofertas.html"><i class="fas fa-tag"></i> Ofertas</a></li>
+                        <li><a href="#faq-section"><i class="fas fa-question-circle"></i> FAQ</a></li>
+                        <li><a href="https://wa.me/5804163034250?" target="_blank"><i class="fas fa-phone"></i> Contacto</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <h1>Preguntas Frecuentes</h1>
+            <p>Encuentra respuestas a las dudas más comunes sobre nuestra ropa casual e íntima</p>
+        </div>
+    </section>
+
+    <!-- Navegación Interna -->
+    <section class="internal-nav">
+        <div class="container">
+            <div class="internal-nav-links">
+                <a href="#talla-correcta" class="internal-nav-link">
+                    <i class="fas fa-ruler"></i>
+                    <span>Tallas</span>
+                </a>
+                <a href="#materiales-calidad" class="internal-nav-link">
+                    <i class="fas fa-tshirt"></i>
+                    <span>Materiales</span>
+                </a>
+                <a href="#tiempo-entrega" class="internal-nav-link">
+                    <i class="fas fa-shipping-fast"></i>
+                    <span>Envíos</span>
+                </a>
+                <a href="#devoluciones-cambios" class="internal-nav-link">
+                    <i class="fas fa-exchange-alt"></i>
+                    <span>Devoluciones</span>
+                </a>
+                <a href="#cuidado-ropa" class="internal-nav-link">
+                    <i class="fas fa-heart"></i>
+                    <span>Cuidado</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Selector móvil para categorías -->
+    <div class="mobile-category-selector">
+        <div class="container">
+            <select id="categoryJump">
+                <option value="">Ir a sección...</option>
+                <option value="#talla-correcta">📏 Guía de Tallas</option>
+                <option value="#materiales-calidad">🧵 Materiales y Calidad</option>
+                <option value="#tiempo-entrega">🚚 Tiempos de Entrega</option>
+                <option value="#devoluciones-cambios">🔄 Devoluciones</option>
+                <option value="#cuidado-ropa">❤️ Cuidado de Prendas</option>
+                <option value="#envio-gratuito">🎁 Envío Gratuito</option>
+                <option value="#colecciones-sostenibles">🌱 Sostenibilidad</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <section class="faq-section" id="faq-section">
+        <div class="container">
+            <h2 class="section-title">Preguntas Frecuentes</h2>
+            <div class="faq-container">
+                
+                <!-- Talla Correcta -->
+                <div class="faq-item" id="talla-correcta">
+                    <div class="faq-question">
+                        <span>¿Cómo puedo saber mi talla correcta?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>En cada página de producto encontrarás una guía de tallas detallada. Te recomendamos medir tu cuerpo y comparar con nuestras tablas de medidas. Si tienes dudas, nuestro servicio de atención al cliente puede asesorarte para elegir la talla perfecta.</p>
+                    </div>
+                </div>
+                
+                <!-- Materiales y Calidad -->
+                <div class="faq-item" id="materiales-calidad">
+                    <div class="faq-question">
+                        <span>¿Qué materiales utilizan en su ropa íntima?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Utilizamos materiales de alta calidad como algodón orgánico, microfibra, seda y encajes de primera calidad. Todos nuestros productos son hipoalergénicos y respetuosos con la piel, garantizando comodidad y durabilidad.</p>
+                    </div>
+                </div>
+                
+                <!-- Tiempo de Entrega -->
+                <div class="faq-item" id="tiempo-entrega">
+                    <div class="faq-question">
+                        <span>¿Cuál es el tiempo de entrega?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>El tiempo de entrega varía según tu ubicación. Para envíos nacionales, el tiempo estimado es de 3 a 5 días hábiles. Para envíos internacionales, puede tomar de 7 a 14 días hábiles. Ofrecemos seguimiento en tiempo real para todos los pedidos.</p>
+                    </div>
+                </div>
+                
+                <!-- Devoluciones y Cambios -->
+                <div class="faq-item" id="devoluciones-cambios">
+                    <div class="faq-question">
+                        <span>¿Aceptan devoluciones o cambios?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, aceptamos devoluciones y cambios dentro de los 30 días posteriores a la recepción del pedido. Los productos deben estar en su estado original, con etiquetas y sin haber sido usados. La ropa íntima por razones de higiene solo puede ser devuelta si el embalaje original está intacto.</p>
+                    </div>
+                </div>
+                
+                <!-- Cuidado de la Ropa -->
+                <div class="faq-item" id="cuidado-ropa">
+                    <div class="faq-question">
+                        <span>¿Cómo debo cuidar mi ropa para que dure más?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Te recomendamos seguir las instrucciones de cuidado en la etiqueta de cada prenda. En general, para ropa íntima sugerimos lavado a mano con agua fría y secado al aire. Para la ropa casual, lavado a máquina en ciclo suave y evitar el secador para mantener los colores y formas.</p>
+                    </div>
+                </div>
+                
+                <!-- Envío Gratuito -->
+                <div class="faq-item" id="envio-gratuito">
+                    <div class="faq-question">
+                        <span>¿Ofrecen envío gratuito?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, ofrecemos envío gratuito para todos los pedidos superiores a $50. Para pedidos inferiores a esta cantidad, el costo de envío se calcula según la ubicación y el peso del paquete.</p>
+                    </div>
+                </div>
+                
+                <!-- Colecciones Sostenibles -->
+                <div class="faq-item" id="colecciones-sostenibles">
+                    <div class="faq-question">
+                        <span>¿Tienen colecciones sostenibles?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Sí, estamos comprometidos con la sostenibilidad. Contamos con una línea ecológica que utiliza materiales orgánicos, tintes naturales y procesos de producción responsables. Puedes identificar estos productos por el sello "Eco-Friendly" en nuestras descripciones.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Botones flotantes -->
+    <div class="floating-buttons">
+        <a href="#" class="floating-button back-to-top visible" id="backToTop">
+            <i class="fas fa-home"></i>
+            <span id="homeButtonText">Ir al Inicio</span>
+        </a>
+        
+        <a href="https://wa.me/584163034250" class="floating-button whatsapp-button visible" target="_blank" id="whatsappButton">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chatear por WhatsApp</span>
+        </a>
+        
+        <a href="tel:+584163034250" class="floating-button call-button visible">
+            <i class="fas fa-phone"></i>
+            <span>Llamar ahora</span>
+        </a>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>ÉLITE MODA</h3>
+                    <p>Tu destino para ropa casual e íntima de la más alta calidad. Combinamos estilo, comodidad y sostenibilidad en cada prenda.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/@yennibel.camino" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/yencava/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.threads.net/tu_usuario" class="social-link threads-btn" target="_blank"><i class="fa-brands fa-threads"></i></a>
+                        <a href="https://www.pinterest.com/yencava/" target="_blank"><i class="fab fa-pinterest"></i></a>
+                        <a href="https://wa.me/5804163034250" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                        <a href="tel:+584163034250" class="social-link"><i class="fas fa-phone"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <a href="index.html">Inicio</a>
+                    <a href="Colecciones.html">Productos</a>
+                    <a href="nuevosprod.html">Novedades</a>
+                    <a href="ofertas.html">Ofertas</a>
+                    <a href="#faq-section">Preguntas Frecuentes</a>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <p><i class="fas fa-map-marker-alt"></i> Tu dirección aquí</p>
+                    <p><i class="fas fa-phone"></i> +58 416-3034250</p>
+                    <p><i class="fas fa-envelope"></i> info@elitemoda.com</p>
+                    <p><i class="fas fa-clock"></i> Lun - Vie: 9:00 - 18:00</p>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2024 ÉLITE MODA. Todos los derechos reservados.</p>
+                <div class="legal-links">
+                    <a href="politica-privacidad.html">Política de Privacidad</a>
+                    <span class="separator">|</span>
+                    <a href="terminos-servicio.html">Términos de Servicio</a>
+                    <span class="separator">|</span>
+                    <a href="devoluciones.html">Política de Devoluciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Menú móvil mejorado
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mainNav = document.getElementById('mainNav');
+        
+        // Función para verificar si estamos en modo móvil/hamburguesa
+        function isMobileView() {
+            return window.innerWidth <= 768 || (window.innerWidth <= 900 && window.matchMedia("(orientation: landscape)").matches);
+        }
+        
+        mobileMenuBtn.addEventListener('click', () => {
+            // Solo activar el menú hamburguesa si estamos en vista móvil
+            if (isMobileView()) {
+                mainNav.classList.toggle('active');
+                mobileMenuBtn.classList.toggle('active');
+                
+                // Cambiar ícono
+                const icon = mobileMenuBtn.querySelector('i');
+                if (mainNav.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        });
+
+        // Cerrar menú al hacer clic en un enlace (en móvil/horizontal)
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMobileView()) {
+                    mainNav.classList.remove('active');
+                    mobileMenuBtn.classList.remove('active');
+                    const icon = mobileMenuBtn.querySelector('i');
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            });
+        });
+
+        // Cerrar menú al redimensionar la ventana si volvemos a escritorio
+        window.addEventListener('resize', () => {
+            if (!isMobileView()) {
+                mainNav.classList.remove('active');
+                mobileMenuBtn.classList.remove('active');
+                const icon = mobileMenuBtn.querySelector('i');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        });
+
+        // NAVEGACIÓN SUAVE PARA ANCLAS INTERNAS
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    // Calcula la posición considerando el header fijo
+                    const headerHeight = document.querySelector('header').offsetHeight;
+                    const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                    
+                    window.scrollTo({
+                        top: targetPosition,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Cierra el menú móvil si está abierto
+                    if (isMobileView()) {
+                        mainNav.classList.remove('active');
+                        mobileMenuBtn.classList.remove('active');
+                        const icon = mobileMenuBtn.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                }
+            });
+        });
+
+        // Navegación por selector móvil
+        const categoryJump = document.getElementById('categoryJump');
+        if (categoryJump) {
+            categoryJump.addEventListener('change', function() {
+                if (this.value) {
+                    const targetElement = document.querySelector(this.value);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                        
+                        // Resetea el selector después de un tiempo
+                        setTimeout(() => {
+                            this.value = '';
+                        }, 1000);
+                    }
+                }
+            });
+        }
+
+        // Funcionalidad para las preguntas frecuentes
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const item = question.parentNode;
+                item.classList.toggle('active');
+            });
+        });
+
+        // Funcionalidad para el botón de inicio
+        const backToTopButton = document.getElementById('backToTop');
+        const homeButtonText = document.getElementById('homeButtonText');
+        
+        backToTopButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            
+            // Si estamos en la parte superior (scroll 0), ir a index.html
+            if (window.scrollY === 0) {
+                window.location.href = 'index.html';
+            } else {
+                // Si estamos scrolleados, ir al inicio de la página actual
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            }
+        });
+        
+        // Actualizar el texto del botón según la posición del scroll
+        function updateHomeButtonText() {
+            if (window.scrollY === 0) {
+                homeButtonText.textContent = 'Ir al Inicio';
+            } else {
+                homeButtonText.textContent = 'Volver Arriba';
+            }
+        }
+        
+        // Actualizar el texto inicial
+        updateHomeButtonText();
+        
+        // Actualizar el texto cuando se hace scroll
+        window.addEventListener('scroll', updateHomeButtonText);
+
+        // Funcionalidad para los botones flotantes
+        const floatingButtons = document.querySelectorAll('.floating-button');
+        let scrollTimeout;
+        let isScrolling = false;
+
+        floatingButtons.forEach(button => {
+            button.classList.add('visible');
+        });
+
+        window.addEventListener('scroll', () => {
+            isScrolling = true;
+            
+            floatingButtons.forEach(button => {
+                if (!button.matches(':hover')) {
+                    button.classList.remove('visible');
+                    button.classList.add('hidden');
+                }
+            });
+            
+            clearTimeout(scrollTimeout);
+            
+            scrollTimeout = setTimeout(() => {
+                isScrolling = false;
+                floatingButtons.forEach(button => {
+                    if (!button.matches(':hover')) {
+                        button.classList.remove('hidden');
+                        button.classList.add('visible');
+                    }
+                });
+            }, 800);
+        });
+
+        floatingButtons.forEach(button => {
+            button.addEventListener('mouseenter', () => {
+                button.classList.remove('hidden');
+                button.classList.add('visible');
+                
+                if (button.id === 'whatsappButton') {
+                    button.style.animationPlayState = 'paused';
+                }
+            });
+
+            button.addEventListener('mouseleave', () => {
+                if (isScrolling) {
+                    button.classList.remove('visible');
+                    button.classList.add('hidden');
+                }
+                
+                if (button.id === 'whatsappButton') {
+                    button.style.animationPlayState = 'running';
+                }
+            });
+        });
+    </script>
+</body>
+</html>

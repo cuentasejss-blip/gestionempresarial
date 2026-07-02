@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%238B4513' rx='20'/><text x='50' y='68' font-family='Georgia' font-size='50' text-anchor='middle' font-weight='bold' fill='%23ffffff'>E</text></svg>">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ÉLITE MODA | Estilo que Define tu Esencia</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #f0f0f0;
+            overflow-x: hidden;
+        }
+
+        /* BOTÓN DEL MENÚ HAMBURGUESA PARA MÓVILES */
+        .menu-float {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b0e 100%);
+            color: #d4af37;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 1;
+            visibility: visible;
+            border: 2px solid #d4af37;
+        }
+
+        .menu-float.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-20px);
+        }
+
+        .menu-float:hover {
+            transform: scale(1.1);
+            background: linear-gradient(135deg, #2d1b0e 0%, #1a1a1a 100%);
+        }
+
+        .menu-float.active {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            transform: rotate(180deg);
+        }
+
+        /* OVERLAY PARA CERRAR MENÚ HAMBURGUESA */
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            backdrop-filter: blur(5px);
+        }
+
+        .sidebar-overlay.active {
+            display: block;
+        }
+
+        /* MENÚ LATERAL ELEGANTE */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 320px;
+            height: 100vh;
+            background: linear-gradient(165deg, #1a1a2e, #16213e, #0f3460);
+            color: white;
+            padding: 0;
+            transition: left 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            z-index: 1000;
+            box-shadow: 5px 0 25px rgba(0,0,0,0.4);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* CORRECCIÓN: Sidebar visible en escritorio, oculto en móviles */
+        .sidebar {
+            left: 0; /* Visible por defecto en escritorio */
+        }
+
+        .sidebar-header {
+            padding: 30px 25px 25px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            text-align: center;
+            position: relative;
+        }
+
+        .sidebar-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(to right, #ffd700, #ffed4e);
+            border-radius: 2px;
+        }
+
+        .sidebar h2 {
+            font-size: 1.8rem;
+            font-weight: 300;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+
+        .sidebar-subtitle {
+            font-size: 0.9rem;
+            opacity: 0.7;
+            font-weight: 300;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 25px;
+        }
+
+        .sidebar-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-thumb {
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+            border-radius: 10px;
+        }
+
+        .sidebar-content::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(to bottom, #764ba2, #667eea);
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 12px;
+        }
+
+        .sidebar a {
+            color: white;
+            text-decoration: none;
+            padding: 15px 20px;
+            display: flex;
+            align-items: center;
+            border-radius: 12px;
+            background: rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+            border-left: 4px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sidebar a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .sidebar a:hover::before {
+            left: 100%;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255,255,255,0.1);
+            border-left: 4px solid #ffd700;
+            transform: translateX(8px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .sidebar a i {
+            margin-right: 12px;
+            font-size: 1.2rem;
+            width: 20px;
+            text-align: center;
+        }
+
+        /* BOTÓN IR AL INICIO */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 996;
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 60px;
+            height: 60px;
+            font-size: 1.5rem;
+            box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+            border: 2px solid rgba(255, 215, 0, 0.5);
+            animation: pulse-gold 3s infinite;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px) scale(1.05);
+            background: linear-gradient(135deg, #D2691E 0%, #FF8C00 100%);
+            box-shadow: 0 8px 25px rgba(139, 69, 19, 0.6);
+            border-color: rgba(255, 215, 0, 0.8);
+            animation: none;
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% {
+                box-shadow: 0 6px 20px rgba(139, 69, 19, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(139, 69, 19, 0.6);
+            }
+        }
+
+        /* BOTÓN DE LLAMADAS */
+        .btn-call {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #006400 0%, #228B22 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            box-shadow: 0 6px 20px rgba(0, 100, 0, 0.4);
+            transition: all 0.4s ease;
+            z-index: 999;
+            opacity: 1;
+            visibility: visible;
+            border: 2px solid rgba(144, 238, 144, 0.5);
+            text-decoration: none;
+            animation: pulse-green 3s infinite;
+            visibility: hidden;
+        }
+
+        .btn-call.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+        }
+
+        .btn-call:hover {
+            background: linear-gradient(135deg, #228B22 0%, #32CD32 100%);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 100, 0, 0.6);
+            border-color: rgba(144, 238, 144, 0.8);
+            animation: none;
+        }
+
+        @keyframes pulse-green {
+            0%, 100% {
+                box-shadow: 0 6px 20px rgba(0, 100, 0, 0.4);
+            }
+            50% {
+                box-shadow: 0 6px 25px rgba(0, 100, 0, 0.6);
+            }
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .main-content {
+            padding: 40px 20px 20px 340px;
+            min-height: 100vh;
+            max-width: 1400px;
+            margin: 0 auto;
+            transition: padding-left 0.4s ease;
+        }
+
+        /* SECCIÓN DE PROMOCIÓN */
+        .promo-section {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d1b0e 25%, #5d4037 50%, #8d6e63 75%, #bcaaa4 100%);
+            color: white;
+            padding: 80px 40px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .promo-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(184, 134, 11, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 69, 19, 0.4) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(120, 81, 45, 0.2) 0%, transparent 50%);
+            animation: shimmer 8s ease-in-out infinite;
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-image {
+            max-width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin: 30px 0;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            transition: transform 0.5s ease;
+            border: 3px solid #d4af37;
+        }
+
+        .promo-image:hover {
+            transform: scale(1.02);
+        }
+
+        .promo-title {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            background: linear-gradient(135deg, #d4af37, #ffd700, #f0e68c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 300;
+            letter-spacing: 3px;
+        }
+
+        .promo-subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            font-weight: 300;
+            letter-spacing: 2px;
+            opacity: 0.9;
+        }
+
+        .promo-message {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            max-width: 900px;
+            margin: 0 auto 40px;
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            color: #1a1a1a;
+            padding: 18px 40px;
+            border-radius: 50px;
+            font-weight: bold;
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.4);
+            margin-top: 20px;
+            border: 2px solid rgba(255,255,255,0.3);
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(212, 175, 55, 0.6);
+            color: #1a1a1a;
+        }
+
+        @keyframes shimmer {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 0.8; }
+        }
+
+        /* SECCIÓN ELEGANTE SOBRE NOSOTROS */
+        .about-section {
+            background: white;
+            padding: 60px 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            margin: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(to bottom, #d4af37, #ffd700, #d4af37);
+        }
+
+        .about-title {
+            font-size: 2.8rem;
+            color: #2c3e50;
+            margin-bottom: 25px;
+            text-align: center;
+            position: relative;
+            padding-bottom: 20px;
+            font-weight: 300;
+        }
+
+        .about-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 4px;
+            background: linear-gradient(to right, #d4af37, #ffd700, #d4af37);
+            border-radius: 2px;
+        }
+
+        .about-subtitle {
+            font-size: 1.5rem;
+            color: #8B4513;
+            text-align: center;
+            margin-bottom: 40px;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .about-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .about-image {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            border: 3px solid #d4af37;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image img:hover {
+            transform: scale(1.05);
+        }
+
+        .about-description {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 30px;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .value-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 35px 25px;
+            border-radius: 15px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border-top: 5px solid #d4af37;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .value-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            color: #8B4513;
+        }
+
+        .value-title {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-weight: 600;
+        }
+
+        .value-description {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        .signature {
+            text-align: right;
+            margin-top: 50px;
+            font-style: italic;
+            color: #8B4513;
+            font-size: 1.2rem;
+            border-top: 2px solid #d4af37;
+            padding-top: 20px;
+        }
+
+        /* RESPONSIVE MEJORADO - CORREGIDO PARA HORIZONTAL */
+        @media (max-width: 1024px) {
+            .main-content {
+                padding-left: 340px;
+            }
+        }
+
+        /* CORRECCIÓN PRINCIPAL: Mostrar menú hamburguesa y ocultar sidebar en móviles */
+        @media (max-width: 768px) {
+            .menu-float {
+                display: flex; /* Mostrar botón hamburguesa */
+                left: 8px;
+            }
+
+            .sidebar {
+                left: -320px; /* Ocultar sidebar en móviles */
+            }
+
+            .sidebar.active {
+                left: 0; /* Mostrar sidebar cuando está activo */
+            }
+
+            .main-content {
+                padding: 70px 15px 15px 15px; /* Quitar espacio del sidebar */
+            }
+
+            .promo-section {
+                padding: 50px 20px;
+                margin: 30px 0;
+            }
+
+            .promo-title {
+                font-size: 2.5rem;
+            }
+
+            .promo-subtitle {
+                font-size: 1.4rem;
+            }
+
+            .promo-message {
+                font-size: 1.1rem;
+                padding: 20px;
+            }
+
+            .promo-image {
+                height: 300px;
+            }
+
+            .about-section {
+                padding: 40px 20px;
+                margin: 40px 0;
+            }
+
+            .about-title {
+                font-size: 2.2rem;
+            }
+
+            .about-subtitle {
+                font-size: 1.3rem;
+            }
+
+            .back-to-top, .btn-call {
+                width: 55px;
+                height: 55px;
+                font-size: 1.3rem;
+                bottom: 25px;
+            }
+
+            .btn-call {
+                left: 25px;
+            }
+            
+        }
+
+        /* CORRECCIÓN ESPECÍFICA PARA ORIENTACIÓN HORIZONTAL */
+        @media (max-width: 900px) and (orientation: landscape) {
+            .menu-float {
+                display: flex !important; /* Forzar visibilidad en horizontal */
+                left: 8px;
+            }
+
+            .sidebar {
+                left: -320px; /* Ocultar sidebar en horizontal */
+            }
+
+            .sidebar.active {
+                left: 0; /* Mostrar cuando está activo */
+            }
+
+            .main-content {
+                padding: 60px 15px 15px 15px; /* Quitar espacio del sidebar */
+            }
+
+            .sidebar-content {
+                max-height: 80vh;
+                overflow-y: auto;
+            }
+            
+            .sidebar li {
+                margin-bottom: 8px;
+            }
+            
+            .sidebar a {
+                padding: 10px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .promo-section {
+                padding: 30px 20px;
+            }
+            
+            .promo-title {
+                font-size: 2rem;
+            }
+            
+            .promo-image {
+                height: 250px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .promo-title {
+                font-size: 2rem;
+            }
+
+            .promo-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .promo-message {
+                font-size: 1rem;
+            }
+
+            .about-title {
+                font-size: 1.8rem;
+            }
+
+            .about-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .back-to-top, .btn-call {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                bottom: 20px;
+            }
+
+            .btn-call {
+                left: 20px;
+            }
+
+            .menu-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                top: 15px;
+                left: 15px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .back-to-top, .btn-call {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+                bottom: 15px;
+            }
+
+            .btn-call {
+                left: 15px;
+            }
+
+            .menu-float {
+                width: 45px;
+                height: 45px;
+                font-size: 1.1rem;
+                left: 8px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+    <!-- BOTÓN DEL MENÚ HAMBURGUESA (SOLO MÓVILES) -->
+    <button class="menu-float" id="menuToggle">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- BOTÓN IR AL INICIO -->
+    <button class="back-to-top" id="backToTop" aria-label="Volver al inicio">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- BOTÓN DE LLAMADAS -->
+    <a href="tel:+584163034250" class="btn-call" id="callButton">
+        <i class="fas fa-phone"></i>
+    </a>
+
+    <!-- OVERLAY PARA CERRAR MENÚ HAMBURGUESA -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <!-- MENÚ LATERAL ELEGANTE (ORIGINAL) -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <h2>ÉLITE MODA</h2>
+            <p class="sidebar-subtitle">Estilo que define tu esencia</p>
+        </div>
+        <div class="sidebar-content">
+            <ul>
+                <li><a href="index.html"><i class="fas fa-home"></i> Inicio</a></li>
+                <li><a href="Colecciones.html"><i class="fas fa-shopping-bag"></i> Colección</a></li>
+                <li><a href="Categorias.html"><i class="fa-solid fa-briefcase"></i> Por Categoría</a></li>
+                <li><a href="RopaInt.html"><i class="fas fa-tshirt"></i> Ropa Íntima</a></li>
+                <li><a href="RopaCasual.html"><i class="fas fa-user"></i> Ropa Casual</a></li>
+                <li><a href="nuevosprod.html"><i class="fas fa-star"></i> Novedades</a></li>
+                <li><a href="ofertas.html"><i class="fas fa-tag"></i> Ofertas</a></li>
+                <li><a href="guiadetallas.html"><i class="fas fa-ruler"></i> Guía de Tallas</a></li>
+                <li><a href="cuidadoprendas.html"><i class="fas fa-hands"></i> Cuidado de Prendas</a></li>
+                <li><a href="PregunFrec.html"><i class="fas fa-question-circle"></i> Preguntas frecuentes</a></li>
+                <li><a href="Nosotros.html"><i class="fas fa-heart"></i> Nuestra Dedicatoria</a></li>
+                <li><a href="EnviosyDevoluc.html"><i class="fas fa-shipping-fast"></i> Envíos y Devoluciones</a></li>
+                <li><a href="PoliticadePrivacidad.html"><i class="fas fa-shield-alt"></i> Política de Privacidad</a></li>
+                <li><a href="TerminosyCondiciones.html"><i class="fas fa-file-contract"></i> Términos y Condiciones</a></li>
+                <li><a href="https://wa.me/5804163034250?" target="_blank"><i class="fa-brands fa-whatsapp"></i> Contacto WhatsApp</a></li>
+                <li><a href="tel:+584163034250"><i class="fas fa-phone"></i> Llamadas</a></li>              
+            </ul>
+        </div>
+    </aside>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="main-content">
+        <!-- SECCIÓN PROMOCIONAL -->
+        <section class="promo-section">
+            <div class="promo-content">
+                <h1 class="promo-title">ESTILO QUE DEFINE TU ESENCIA</h1>
+                <h2 class="promo-subtitle">Descubre tu mejor versión con nuestra colección exclusiva</h2>
+                
+                <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Colección de moda exclusiva" class="promo-image">
+                
+                <p class="promo-message">
+                    No se trata solo de ropa, se trata de identidad. Cada prenda que creamos está diseñada para realzar tu confianza, 
+                    expresar tu personalidad y acompañarte en cada momento importante. Nuestras telas premium, diseños únicos y 
+                    atención al detalle garantizan que no solo luzcas bien, sino que te sientas extraordinario.
+                </p>
+                
+                <p class="promo-message">
+                    <strong>Tu estilo es tu carta de presentación al mundo. ¿Qué mensaje quieres transmitir?</strong>
+                </p>
+                
+                <a href="Colecciones.html" class="cta-button">DESCUBRE NUESTRA COLECCIÓN</a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ELEGANTE SOBRE NOSOTROS -->
+        <section class="about-section">
+            <h2 class="about-title">ELEVANDO EL ESTILO, DEFINIDO POR TÍ</h2>
+            <p class="about-subtitle">Donde la elegancia se encuentra con la expresión personal</p>
+            
+            <div class="about-content">
+                <div class="about-text">
+                    <p class="about-description">
+                        En <strong>ÉLITE MODA</strong>, no simplemente creamos moda; forjamos identidades. 
+                        Desde nuestros inicios, hemos entendido que la ropa es más que tela y costuras: 
+                        es la manifestación tangible de tu personalidad, tus aspiraciones y tu esencia única.
+                    </p>
+                    
+                    <p class="about-description">
+                        Cada colección es meticulosamente diseñada por nuestro equipo de creativos que combinan 
+                        las últimas tendencias con la atemporalidad del buen gusto. Seleccionamos materiales 
+                        de la más alta calidad, priorizando tanto la durabilidad como la sensación de confort 
+                        que experimentas al vestir nuestras creaciones.
+                    </p>
+                    
+                    <p class="about-description">
+                        Nuestra filosofía se basa en la creencia de que cuando te ves bien, te sientes poderoso; 
+                        cuando te sientes poderoso, logras cosas extraordinarias. Por eso, cada prenda que sale 
+                        de nuestros talleres lleva consigo no solo nuestro nombre, sino la promesa de potenciar 
+                        la mejor versión de quien la lleva puesta.
+                    </p>
+                </div>
+                
+                <div class="about-image">
+                    <img src="https://images.unsplash.com/photo-1601924582970-9238bcb495d9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1476&q=80" 
+                         alt="Nuestro equipo de diseño">
+                </div>
+            </div>
+            
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">✂️</div>
+                    <h3 class="value-title">Artesanía Detallada</h3>
+                    <p class="value-description">Cada costura, cada detalle es ejecutado con precisión y dedicación, garantizando calidad excepcional en cada prenda.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🌱</div>
+                    <h3 class="value-title">Sostenibilidad</h3>
+                    <p class="value-description">Implementamos prácticas responsables en nuestra cadena de producción, cuidando tanto a las personas como al planeta.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">💎</div>
+                    <h3 class="value-title">Exclusividad</h3>
+                    <p class="value-description">Ediciones limitadas y diseños únicos que aseguran que tu estilo se mantenga distintivo y personal.</p>
+                </div>
+                
+                <div class="value-card">
+                    <div class="value-icon">🌟</div>
+                    <h3 class="value-title">Innovación</h3>
+                    <p class="value-description">Constantemente exploramos nuevas técnicas y materiales para ofrecerte lo último en confort y estilo.</p>
+                </div>
+            </div>
+            
+            <p class="signature">Con dedicación y pasión por la moda,<br>El equipo de <strong>ÉLITE MODA</strong></p>
+        </section>
+    </main>
+
+    <script>
+        // =============================================
+        // CONFIGURACIÓN DEL SCROLL
+        // =============================================
+        const scrollConfig = {
+            targetPosition: 0,
+            duration: 1500,
+            easing: 'easeInOutCubic'
+        };
+
+        // FUNCIONALIDAD DEL MENÚ HAMBURGUESA
+        const menuToggle = document.getElementById('menuToggle');
+        const sidebar = document.getElementById('sidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const backToTop = document.getElementById('backToTop');
+        const callButton = document.getElementById('callButton');
+        const mainContent = document.querySelector('.main-content');
+
+        // Función para verificar si estamos en vista móvil
+        function isMobileView() {
+            return window.innerWidth <= 768 || (window.innerWidth <= 900 && window.matchMedia("(orientation: landscape)").matches);
+        }
+
+        function toggleMenu() {
+            if (isMobileView()) {
+                sidebar.classList.toggle('active');
+                sidebarOverlay.classList.toggle('active');
+                menuToggle.classList.toggle('active');
+                
+                // Cambiar ícono
+                const icon = menuToggle.querySelector('i');
+                if (sidebar.classList.contains('active')) {
+                    icon.classList.remove('fa-bars');
+                    icon.classList.add('fa-times');
+                } else {
+                    icon.classList.remove('fa-times');
+                    icon.classList.add('fa-bars');
+                }
+            }
+        }
+
+        function closeMenu() {
+            sidebar.classList.remove('active');
+            sidebarOverlay.classList.remove('active');
+            menuToggle.classList.remove('active');
+            
+            // Restaurar ícono
+            const icon = menuToggle.querySelector('i');
+            icon.classList.remove('fa-times');
+            icon.classList.add('fa-bars');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        sidebarOverlay.addEventListener('click', closeMenu);
+
+        // Cerrar menú al hacer clic en cualquier enlace del menú
+        document.querySelectorAll('.sidebar a').forEach(link => {
+            link.addEventListener('click', () => {
+                if (isMobileView()) {
+                    closeMenu();
+                }
+            });
+        });
+
+        // FUNCIÓN DE SCROLL SUAVE
+        function smoothScrollTo(targetPosition = scrollConfig.targetPosition) {
+            const startingY = window.pageYOffset;
+            const duration = scrollConfig.duration;
+            const start = performance.now();
+            
+            if (startingY === targetPosition) return;
+            
+            function step(currentTime) {
+                const elapsed = currentTime - start;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                let easingFunction;
+                switch(scrollConfig.easing) {
+                    case 'linear':
+                        easingFunction = progress;
+                        break;
+                    case 'easeOutCubic':
+                        easingFunction = 1 - Math.pow(1 - progress, 3);
+                        break;
+                    case 'easeInOutCubic':
+                    default:
+                        easingFunction = progress < 0.5 
+                            ? 4 * progress * progress * progress 
+                            : 1 - Math.pow(-2 * progress + 2, 3) / 2;
+                }
+                
+                const newPosition = startingY + (targetPosition - startingY) * easingFunction;
+                window.scrollTo(0, newPosition);
+                
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                }
+            }
+            
+            requestAnimationFrame(step);
+        }
+
+        // BOTÓN "IR AL INICIO"
+        backToTop.addEventListener('click', () => {
+            smoothScrollTo(scrollConfig.targetPosition);
+        });
+
+        // COMPORTAMIENTO DE SCROLL
+        let scrollTimeout;
+        let lastScrollTop = 0;
+
+        function handleScroll() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            
+            if (scrollTop > 300) {
+                backToTop.classList.add('show');
+            } else {
+                backToTop.classList.remove('show');
+            }
+
+            if (Math.abs(scrollTop - lastScrollTop) > 10) {
+                menuToggle.classList.add('hidden');
+                callButton.classList.add('hidden');
+            }
+            
+            lastScrollTop = scrollTop;
+            
+            clearTimeout(scrollTimeout);
+            
+            scrollTimeout = setTimeout(() => {
+                menuToggle.classList.remove('hidden');
+                callButton.classList.remove('hidden');
+            }, 800);
+        }
+
+        let scrollThrottleTimeout;
+        window.addEventListener('scroll', () => {
+            if (!scrollThrottleTimeout) {
+                scrollThrottleTimeout = setTimeout(() => {
+                    handleScroll();
+                    scrollThrottleTimeout = null;
+                }, 50);
+            }
+        });
+
+        // INICIALIZACIÓN
+        window.addEventListener('load', () => {
+            // Configurar visibilidad inicial del menú hamburguesa
+            if (isMobileView()) {
+                menuToggle.style.display = 'flex';
+                menuToggle.classList.remove('hidden');
+                sidebar.classList.remove('active'); // Asegurar que esté oculto en móviles
+            } else {
+                menuToggle.style.display = 'none';
+                sidebar.classList.remove('active'); // Asegurar que esté visible en escritorio
+            }
+            
+            callButton.classList.remove('hidden');
+            
+            if (window.scrollY >300) {
+                backToTop.classList.add('show');
+            }
+        });
+
+        // Manejar cambios de tamaño de ventana
+        window.addEventListener('resize', () => {
+            if (isMobileView()) {
+                menuToggle.style.display = 'flex';
+                menuToggle.classList.remove('hidden');
+                sidebar.classList.remove('active'); // Ocultar sidebar en móviles
+            } else {
+                menuToggle.style.display = 'none';
+                sidebar.classList.remove('active'); // Mostrar sidebar en escritorio
+            }
+        });
+
+        // Manejar cambios de orientación
+        window.addEventListener('orientationchange', () => {
+            setTimeout(() => {
+                if (window.scrollY > 300) {
+                    backToTop.classList.add('show');
+                } else {
+                    backToTop.classList.remove('show');
+                }
+                
+                if (isMobileView()) {
+                    menuToggle.style.display = 'flex';
+                    menuToggle.classList.remove('hidden');
+                    sidebar.classList.remove('active'); // Ocultar en móviles/horizontal
+                }
+            }, 300);
+        });
+    </script>
+</body>
+</html>

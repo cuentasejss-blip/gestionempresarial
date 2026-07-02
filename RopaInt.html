@@ -1,0 +1,1800 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/x-icon" href="Iconos/conexion.ico">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colección Íntima | ÉLITE MODA</title>
+    
+    <!-- Meta Tags Mejorados -->
+    <meta name="description" content="ÉLITE MODA - Descubre nuestra exclusiva colección íntima femenina. Lencería de lujo, brasieres, panties y pijamas de la más alta calidad.">
+    <meta name="keywords" content="lencería femenina, ropa íntima, brasieres, panties, pijamas, moda íntima, ÉLITE MODA">
+    <meta name="theme-color" content="#2c3e50">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Colección Íntima | ÉLITE MODA">
+    <meta property="og:description" content="Descubre nuestra exclusiva colección íntima femenina. Lujo, confort y sensualidad en cada detalle.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://tu-dominio.com/colecciones.html">
+    
+    <!-- Favicon Mejorado -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👕</text></svg>">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <!-- CSS Responsive -->
+    <link rel="stylesheet" href="js/Todo tipo de pantalla/Potentesinconfict.css">
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #c19a6b;
+            --accent-color: #8b4513;
+            --light-color: #f8f9fa;
+            --dark-color: #1a1a1a;
+            --text-color: #333;
+            --transition: all 0.4s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-color);
+            background-color: var(--light-color);
+            line-height: 1.6;
+            padding-top: 80px; /* Espacio para el header fijo */
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER Y NAVEGACIÓN RESPONSIVE COMPLETA ===== */
+        .header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            padding: 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+
+        .header-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+        }
+
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        /* Logo */
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(1.3rem, 4vw, 2rem);
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: white;
+            z-index: 1001;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: var(--secondary-color);
+            font-size: clamp(1.5rem, 4vw, 2.2rem);
+        }
+
+        /* Menú Desktop - Visible en pantallas grandes */
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: clamp(1rem, 2vw, 2rem);
+            align-items: center;
+            margin: 0;
+        }
+
+        .nav-link {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: var(--transition);
+            position: relative;
+            padding: 0.5rem 0;
+            font-size: clamp(0.9rem, 1.5vw, 1rem);
+            white-space: nowrap;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: var(--secondary-color);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .nav-link:hover {
+            color: var(--secondary-color);
+        }
+
+        /* MENÚ HAMBURGUESA CORREGIDO - AHORA FUNCIONA EN TODOS LOS DISPOSITIVOS MÓVILES */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            justify-content: space-between;
+            width: 24px;
+            height: 18px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            padding: 0;
+            z-index: 1001;
+        }
+
+        .hamburger span {
+            display: block;
+            height: 2px;
+            width: 100%;
+            background-color: white;
+            border-radius: 2px;
+            transition: var(--transition);
+        }
+
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* Overlay para móviles */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* ===== BOTONES FLOTANTES MEJORADOS ===== */
+        .floating-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 10000; /* Mayor que cualquier otro elemento */
+        }
+
+        .floating-button {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-decoration: none;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            z-index: 10001; /* Cada botón individual también */
+        }
+
+        .floating-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: scale(0);
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            z-index: -1;
+        }
+
+        .floating-button:hover::before {
+            transform: scale(1);
+        }
+
+        .floating-button i {
+            font-size: 1.5rem;
+            color: white;
+            z-index: 2;
+            transition: transform 0.3s ease;
+        }
+
+        .floating-button:hover i {
+            transform: scale(1.2);
+        }
+
+        .floating-button span {
+            position: absolute;
+            right: 70px;
+            background: rgba(0, 0, 0, 0.9);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            white-space: nowrap;
+            opacity: 0;
+            transform: translateX(10px);
+            transition: all 0.3s ease;
+            pointer-events: none;
+            z-index: 10002; /* Tooltip con mayor z-index */
+        }
+
+        .floating-button:hover span {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* Botón de inicio mejorado */
+        .back-to-top {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            border: 2px solid var(--secondary-color);
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-8px) rotate(5deg);
+            box-shadow: 0 12px 25px rgba(44, 62, 80, 0.4);
+        }
+
+        /* Botón de WhatsApp con efecto intermitente */
+        .whatsapp-button {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+            animation: pulse-whatsapp 2s infinite;
+            position: relative;
+        }
+
+        @keyframes pulse-whatsapp {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 6px 25px rgba(37, 211, 102, 0.7), 0 0 0 10px rgba(37, 211, 102, 0.2);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            }
+        }
+
+        .whatsapp-button:hover {
+            transform: translateY(-8px) scale(1.1);
+            box-shadow: 0 12px 25px rgba(37, 211, 102, 0.6), 0 0 0 15px rgba(37, 211, 102, 0.1);
+            animation: none;
+        }
+
+        /* Botón de llamadas */
+        .call-button {
+            background: linear-gradient(135deg, #FF416C 0%, #FF4B2B 100%);
+        }
+
+        .call-button:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(255, 65, 108, 0.4);
+        }
+
+        /* Estados de visibilidad */
+        .floating-button.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+        }
+
+        .floating-button.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        /* Home Button - RESPONSIVE MEJORADO */
+        .btn-home {
+            position: fixed;
+            z-index: 1000;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            transition: var(--transition);
+            opacity: 1;
+            visibility: visible;
+            border: 2px solid var(--secondary-color);
+            /* Tamaño y posición responsive */
+            width: clamp(45px, 10vw, 60px);
+            height: clamp(45px, 10vw, 60px);
+            bottom: clamp(1rem, 3vw, 2rem);
+            right: clamp(1rem, 3vw, 2rem);
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+        }
+
+        .btn-home.hidden {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px) scale(0.8);
+        }
+
+        .btn-home:hover {
+            background: linear-gradient(135deg, var(--secondary-color) 0%, #c19b2c 100%);
+            color: var(--text-color);
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+        }
+
+        /* Efecto de pulso en el botón */
+        @keyframes pulse-gentle {
+            0% { box-shadow: 0 6px 20px rgba(44, 62, 80, 0.4); }
+            50% { box-shadow: 0 6px 25px rgba(44, 62, 80, 0.6); }
+            100% { box-shadow: 0 6px 20px rgba(44, 62, 80, 0.4); }
+        }
+
+        .btn-home {
+            animation: pulse-gentle 3s infinite;
+        }
+
+        .btn-home:hover {
+            animation: none;
+        }
+
+        /* Tooltip para el botón */
+        .btn-home::after {
+            content: 'Inicio / Volver al inicio';
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            background: var(--primary-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: clamp(0.7rem, 2vw, 0.8rem);
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            pointer-events: none;
+            z-index: 1000;
+        }
+
+        .btn-home:hover::after {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Luxury Theme Styles */
+        .luxury-theme {
+            font-family: 'Playfair Display', serif;
+            background: linear-gradient(135deg, #fef7ff 0%, #fff0f5 100%);
+        }
+
+        /* Hero Parallax RESPONSIVE */
+        .hero-parallax {
+            height: clamp(500px, 100vh, 800px);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background-size: cover;
+            background-position: center;
+            transform: translateY(0);
+            transition: transform 0.3s ease-out;
+        }
+
+        .hero-content {
+            text-align: center;
+            /*color: white;*/
+            color: #ee078e;
+            z-index: 2;
+            position: relative;
+            padding: 0 clamp(1rem, 3vw, 2rem);
+        }
+
+        .hero-title {
+            font-size: clamp(2rem, 6vw, 4.5rem);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .title-line {
+            display: block;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 0.8s ease forwards;
+        }
+
+        .title-line.accent {
+            color: #ff6b88;
+            font-style: italic;
+        }
+
+        .title-line:nth-child(2) { animation-delay: 0.2s; }
+        .title-line:nth-child(3) { animation-delay: 0.4s; }
+
+        .hero-subtitle {
+            font-size: clamp(1rem, 2.5vw, 1.3rem);
+            margin-bottom: clamp(1.5rem, 4vw, 2rem);
+            opacity: 0;
+            animation: fadeIn 1s ease 0.6s forwards;
+        }
+
+        .hero-cta {
+            opacity: 0;
+            animation: fadeIn 1s ease 0.8s forwards;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .cta-btn {
+            padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+            margin: 0;
+            border: none;
+            border-radius: 30px;
+            font-size: clamp(0.875rem, 2vw, 1.1rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-height: 44px;
+            min-width: 120px;
+        }
+
+        /*HOLA*/
+
+        .hero-content p {
+            color: #000;
+            font-style: italic;
+        }
+
+        .cta-btn.primary {
+            background: #ff6b88;
+            color: white;
+        }
+
+        .cta-btn.secondary {
+            background:lab(60.17% 54.46 1.76);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,107,136,0.3);
+        }
+
+        /* Featured Categories RESPONSIVE */
+        .featured-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+            gap: clamp(1rem, 3vw, 2rem);
+            padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 2rem);
+        }
+
+        .category-card {
+            height: clamp(300px, 40vw, 400px);
+            border-radius: clamp(1rem, 3vw, 1.25rem);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: flex-end;
+            padding: clamp(1.5rem, 4vw, 2rem);
+            color: white;
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .category-content h3 {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .category-count {
+            background: rgba(255,255,255,0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        /* Luxury Products Grid RESPONSIVE */
+        .luxury-products-grid {
+            padding: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 2rem);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: clamp(2rem, 5vw, 4rem);
+        }
+
+        .section-header h2 {
+            font-size: clamp(2rem, 5vw, 3rem);
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .products-masonry {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+            gap: clamp(1.5rem, 4vw, 2.5rem);
+        }
+
+        .product-card {
+            background: white;
+            border-radius: clamp(1rem, 3vw, 1.25rem);
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card.featured {
+            grid-column: 1 / -1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #ff6b88;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            z-index: 2;
+        }
+
+        .product-image {
+            position: relative;
+            overflow: hidden;
+            height: clamp(250px, 35vw, 400px);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: clamp(0.5rem, 2vw, 1rem);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .product-card:hover .product-overlay {
+            opacity: 1;
+        }
+
+        .quick-view, .wishlist-btn {
+            padding: clamp(0.5rem, 1.5vw, 0.75rem) clamp(1rem, 2vw, 1.25rem);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: clamp(0.75rem, 2vw, 0.875rem);
+            min-height: 40px;
+        }
+
+        .quick-view {
+            background: white;
+            color: #333;
+        }
+
+        .wishlist-btn {
+            background: #ff6b88;
+            color: white;
+            width: clamp(35px, 8vw, 45px);
+            height: clamp(35px, 8vw, 45px);
+            border-radius: 50%;
+        }
+
+        .product-info {
+            padding: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .product-title {
+            font-size: clamp(1.1rem, 3vw, 1.4rem);
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 1rem;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .product-price {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .current-price {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            font-weight: bold;
+            color: #ff6b88;
+        }
+
+        .original-price {
+            text-decoration: line-through;
+            color: #999;
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .product-colors {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .color-dot {
+            width: clamp(16px, 4vw, 20px);
+            height: clamp(16px, 4vw, 20px);
+            border-radius: 50%;
+            border: 2px solid white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            cursor: pointer;
+        }
+
+        .add-to-cart-btn {
+            width: 100%;
+            padding: clamp(0.75rem, 2vw, 1rem);
+            background: linear-gradient(45deg, #ff6b88, #ff8ea1);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(0.875rem, 2vw, 1.1rem);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            min-height: 44px;
+        }
+
+        .add-to-cart-btn.shimmer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .add-to-cart-btn:hover.shimmer::before {
+            left: 100%;
+        }
+
+        .add-to-cart-btn:hover {
+            background: linear-gradient(45deg, #ff8ea1, #ff6b88);
+            transform: translateY(-2px);
+        }
+
+        /* Promo Banner RESPONSIVE */
+        .promo-banner {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: clamp(1rem, 3vw, 1.5rem);
+            margin: clamp(2rem, 5vw, 5rem) clamp(1rem, 3vw, 2rem);
+            padding: clamp(2rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+            flex-direction: column;
+            gap: clamp(1.5rem, 4vw, 2rem);
+            text-align: center;
+        }
+
+        .promo-banner::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 200%;
+            background: rgba(255,255,255,0.1);
+            transform: rotate(45deg);
+        }
+
+        .promo-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .promo-tag {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+
+        .promo-content h2 {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: 0.5rem;
+        }
+
+        .promo-btn {
+            background: white;
+            color: #667eea;
+            padding: clamp(0.75rem, 2vw, 1rem) clamp(1.5rem, 3vw, 2rem);
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+            min-height: 44px;
+        }
+
+        .promo-btn:hover {
+            transform: translateY(-3px);
+        }
+
+        .promo-timer {
+            display: flex;
+            gap: clamp(0.5rem, 2vw, 1rem);
+            position: relative;
+            z-index: 2;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .timer-item {
+            text-align: center;
+            background: rgba(255,255,255,0.2);
+            padding: clamp(1rem, 3vw, 1.5rem);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            min-width: 80px;
+        }
+
+        .timer-number {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: bold;
+            display: block;
+        }
+
+        .timer-label {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .mouse {
+            width: 25px;
+            height: 40px;
+            border: 2px solid hwb(221 40% 17%);
+            border-radius: 15px;
+            position: relative;
+        }
+
+        .mouse::before {
+            content: '';
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 3px;
+            height: 8px;
+            background: white;
+            border-radius: 2px;
+            animation: scroll 2s infinite;
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        @keyframes scroll {
+            0% { transform: translateX(-50%) translateY(0); opacity: 1; }
+            100% { transform: translateX(-50%) translateY(15px); opacity: 0; }
+        }
+
+        /* Footer RESPONSIVE */
+        footer {
+            background-color: var(--dark-color);
+            color: white;
+            padding: clamp(2rem, 5vw, 4rem) 0 clamp(1rem, 3vw, 2rem);
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+            gap: clamp(1.5rem, 4vw, 2.5rem);
+            margin-bottom: clamp(1.5rem, 4vw, 3rem);
+        }
+
+        .footer-column h3 {
+            font-size: clamp(1.1rem, 3vw, 1.3rem);
+            margin-bottom: 1rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary-color);
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: clamp(0.875rem, 2vw, 1rem);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 0.75rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: clamp(35px, 8vw, 40px);
+            height: clamp(35px, 8vw, 40px);
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: clamp(1rem, 3vw, 2rem);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+        }
+
+        /* ===== MEDIA QUERIES PARA EL MENÚ RESPONSIVE ===== */
+
+        /* CORRECCIÓN PRINCIPAL: Menú hamburguesa para todos los dispositivos móviles */
+        @media (max-width: 1024px) {
+            .hamburger {
+                display: flex;
+            }
+            
+            .nav-menu {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 280px;
+                height: 100vh;
+                background: linear-gradient(135deg, var(--primary-color) 0%, var(--dark-color) 100%);
+                flex-direction: column;
+                justify-content: flex-start;
+                align-items: flex-start;
+                padding: 80px 1.5rem 2rem;
+                gap: 0;
+                transition: right 0.3s ease;
+                z-index: 1000;
+                box-shadow: -5px 0 25px rgba(0, 0, 0, 0.3);
+                overflow-y: auto;
+            }
+            
+            .nav-menu.active {
+                right: 0;
+            }
+            
+            .nav-item {
+                margin: 0 0 1rem 0;
+                width: 100%;
+                opacity: 0;
+                transform: translateX(30px);
+                transition: all 0.3s ease;
+            }
+            
+            .nav-menu.active .nav-item {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            
+            .nav-item:nth-child(1) { transition-delay: 0.1s; }
+            .nav-item:nth-child(2) { transition-delay: 0.15s; }
+            .nav-item:nth-child(3) { transition-delay: 0.2s; }
+            .nav-item:nth-child(4) { transition-delay: 0.25s; }
+            
+            .nav-link {
+                font-size: 0.95rem;
+                padding: 10px 0;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+                width: 100%;
+            }
+            
+            .nav-link:after {
+                display: none;
+            }
+            
+            .nav-link:hover {
+                padding-left: 10px;
+                border-bottom-color: var(--secondary-color);
+            }
+
+            /* Botones flotantes en móvil */
+            .floating-buttons {
+                bottom: 20px;
+                right: 20px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 55px;
+                height: 55px;
+                z-index: 10001;
+            }
+            
+            .floating-button span {
+                font-size: 0.8rem;
+                padding: 6px 12px;
+                right: 65px;
+            }
+        }
+
+        /* Móviles pequeños (576px y menos) */
+        @media (max-width: 576px) {
+            .nav-menu {
+                width: 250px;
+                padding: 70px 1rem 2rem;
+            }
+            
+            .logo {
+                font-size: 1.2rem;
+            }
+            
+            .logo i {
+                font-size: 1.4rem;
+            }
+            
+            .header-container {
+                padding: 0 1rem;
+            }
+            
+            .btn-home span {
+                display: none;
+            }
+            
+            .btn-home i {
+                margin-right: 0;
+            }
+            
+            .nav-link {
+                font-size: 0.9rem;
+                padding: 8px 0;
+            }
+
+            .floating-buttons {
+                bottom: 15px;
+                right: 15px;
+                gap: 10px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 50px;
+                height: 50px;
+                z-index: 10001;
+            }
+            
+            .floating-button i {
+                font-size: 1.3rem;
+            }
+            
+            .floating-button span {
+                font-size: 0.75rem;
+                padding: 5px 10px;
+                right: 60px;
+            }
+        }
+
+        /* Móviles muy pequeños */
+        @media (max-width: 400px) {
+            .nav-menu {
+                width: 220px;
+                padding: 60px 0.8rem 2rem;
+            }
+            
+            .nav-link {
+                font-size: 0.85rem;
+                padding: 6px 0;
+            }
+
+            .floating-buttons {
+                bottom: 10px;
+                right: 10px;
+                z-index: 10000;
+            }
+            
+            .floating-button {
+                width: 45px;
+                height: 45px;
+                z-index: 10001;
+            }
+            
+            .floating-button i {
+                font-size: 1.2rem;
+            }
+            
+            .floating-button span {
+                font-size: 0.7rem;
+                padding: 4px 8px;
+                right: 50px;
+            }
+        }
+
+        /* Orientación horizontal en móviles */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .nav-menu {
+                padding-top: 60px;
+                overflow-y: auto;
+            }
+            
+            .nav-item {
+                margin-bottom: 0.6rem;
+            }
+            
+            .nav-link {
+                padding: 6px 0;
+                font-size: 0.85rem;
+            }
+            
+            .hero-parallax {
+                height: auto;
+                min-height: 100vh;
+                padding: 2rem 0;
+            }
+            
+            .hero-title {
+                font-size: clamp(1.5rem, 4vw, 2.5rem);
+            }
+            
+            .category-card {
+                height: 200px;
+            }
+        }
+
+        /* Asegurar que el menú se cierre correctamente en desktop */
+        @media (min-width: 1025px) {
+            .nav-menu {
+                display: flex !important;
+                position: static !important;
+                width: auto !important;
+                height: auto !important;
+                background: transparent !important;
+                padding: 0 !important;
+                box-shadow: none !important;
+                transform: none !important;
+            }
+            
+            .nav-item {
+                border-bottom: none !important;
+                opacity: 1 !important;
+                transform: none !important;
+            }
+            
+            .nav-link {
+                padding: 0.5rem 0 !important;
+                font-size: clamp(0.9rem, 1.5vw, 1rem) !important;
+                border-bottom: none !important;
+            }
+            
+            .nav-link:hover {
+                background: transparent !important;
+                padding-left: 0 !important;
+            }
+            
+            .overlay {
+                display: none !important;
+            }
+        }
+
+        /* Mejoras para tablets */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .products-masonry {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .product-card.featured {
+                grid-column: span 2;
+            }
+        }
+
+        /* Mejoras para desktop grande */
+        @media (min-width: 1200px) {
+            .products-masonry {
+                grid-template-columns: repeat(3, 1fr);
+            }
+            
+            .promo-banner {
+                flex-direction: row;
+                text-align: left;
+            }
+        }
+
+        .legal-links a {
+            color: var(--secondary-color) !important;
+            text-decoration: none;
+            transition: var(--transition);
+            font-size: clamp(0.75rem, 2vw, 0.9rem);
+        }
+        
+        .legal-links a:hover {
+            color: white !important;
+            text-decoration: underline;
+        }
+
+        .separator {
+            margin: 0 0.5rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body class="rps-reset">
+    <!-- Header y Navegación Responsive -->
+    <header class="header">
+        <div class="header-container">
+            <nav class="nav">
+                <a href="index.html" class="logo">
+                    <i class="fas fa-crown"></i>
+                    ÉLITE MODA
+                </a>
+
+                <!-- Menú de Navegación -->
+                <ul class="nav-menu" id="navMenu">
+                    <li class="nav-item">
+                        <a href="index.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Colecciones.html" class="nav-link">Colecciones</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="Nosotros.html" class="nav-link">Nuestra Dedicatoria</a>
+                    </li>
+                    <li class="nav-item">
+                        <a href="https://wa.me/5804163034250" target="_blank" class="nav-link">Contacto WhatsApp</a>
+                    </li>
+                </ul>
+
+                <!-- Botón Hamburguesa CORREGIDO -->
+                <button class="hamburger" id="menuToggle" aria-label="Abrir menú" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Overlay para móviles -->
+    <div class="overlay" id="overlay"></div>
+
+    <!-- Botones Flotantes Mejorados -->
+    <div class="floating-buttons">
+        <a href="#" class="floating-button back-to-top visible" id="backToTop">
+            <i class="fas fa-home"></i>
+            <span>Ir al Inicio</span>
+        </a>
+        
+        <a href="https://wa.me/584163034250" class="floating-button whatsapp-button visible" target="_blank" id="whatsappButton">
+            <i class="fab fa-whatsapp"></i>
+            <span>Chatear por WhatsApp</span>
+        </a>
+        
+        <a href="tel:+584163034250" class="floating-button call-button visible">
+            <i class="fas fa-phone"></i>
+            <span>Llamar ahora</span>
+        </a>
+    </div>
+
+    <!-- Ropa Íntima Damas - Diseño Elegante -->
+    <section class="intimate-collection luxury-theme">
+        <!-- Hero Section con Parallax -->
+        <div class="hero-parallax rps-hero-responsive">
+            <div class="parallax-bg" style="background-image: url('https://images.unsplash.com/photo-1594633312681-425c7b97ccd1?ixlib=rb-4.0.3')"></div>
+            <div class="hero-content">
+                <h1 class="hero-title rps-hero-title-responsive">
+                    <span class="title-line">Colección</span>
+                    <span class="title-line accent">Íntima</span>
+                    <span class="title-line">Femenina</span>
+                </h1>
+                <p class="hero-subtitle rps-hero-subtitle-responsive" id="Subtite">Lujo, confort y sensualidad en cada detalle</p>
+                <div class="hero-cta">
+                    <a href="#luxury"><button class="cta-btn primary">Descubrir Colección</button></a>  
+                    <a href="ofertas.html"><button class="cta-btn secondary">Ver Ofertas</button></a>
+                </div>
+            </div>
+            <div class="scroll-indicator">
+                <div class="mouse"></div>
+            </div>
+        </div>
+
+        <!-- Categorías Destacadas -->
+        <div class="featured-categories rps-grid-auto-fit">
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3')">
+                <div class="category-content">
+                    <h3>Brasieres</h3>
+                    <p>Soporte y elegancia</p>
+                    <span class="category-count">24 productos</span>
+                </div>
+            </div>
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3')">
+                <div class="category-content">
+                    <h3>Panties</h3>
+                    <p>Comodidad diaria</p>
+                    <span class="category-count">18 productos</span>
+                </div>
+            </div>
+            <div class="category-card" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3')">
+                <div class="category-content">
+                    <h3>Pijamas</h3>
+                    <p>Descanso elegante</p>
+                    <span class="category-count">12 productos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Grid Mejorado -->
+        <div class="luxury-products-grid" id="luxury">
+            <div class="section-header">
+                <h2 class="rps-text-responsive-2xl">Nuestros Productos Destacados</h2>
+                <p class="rps-text-responsive-base">Descubre la perfección en cada puntada</p>
+            </div>
+            
+            <div class="products-masonry rps-products-grid-responsive">
+                <!-- Producto Destacado -->
+                <div class="product-card featured">
+                    <div class="product-badge">Más Vendido</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3" alt="Bra de encaje" class="rps-img-cover">
+                        <div class="product-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                            <button class="wishlist-btn">❤</button>
+                        </div>
+                    </div>
+                    <div class="product-info" id="product-info">
+                        <h3 class="product-title rps-text-responsive-lg">Bra de Encaje Delicado</h3>
+                        <p class="product-description rps-text-responsive-sm">Encaje francés con ajuste perfecto y tiras ajustables para máximo confort</p>
+                        <div class="product-price">
+                            <span class="current-price rps-text-responsive-lg">$45.000</span>
+                            <span class="original-price rps-text-responsive-sm">$60.000</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #ff6b88;"></span>
+                            <span class="color-dot" style="background: #000;"></span>
+                            <span class="color-dot" style="background: #fff;"></span>
+                            <span class="color-dot" style="background: #8b4513;"></span>
+                        </div>
+                        <button class="add-to-cart-btn shimmer">Añadir al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card">
+                    <div class="product-badge">Nuevo</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3" alt="Conjunto de lencería" class="rps-img-cover">
+                        <div class="product-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                            <button class="wishlist-btn">❤</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title rps-text-responsive-lg">Conjunto Seductor</h3>
+                        <p class="product-description rps-text-responsive-sm">Set completo con bra y panty de seda natural</p>
+                        <div class="product-price">
+                            <span class="current-price rps-text-responsive-lg">$75.000</span>
+                            <span class="original-price rps-text-responsive-sm">$95.000</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #8b4513;"></span>
+                            <span class="color-dot" style="background: #c19a6b;"></span>
+                            <span class="color-dot" style="background: #2c3e50;"></span>
+                        </div>
+                        <button class="add-to-cart-btn shimmer">Añadir al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card">
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3" alt="Panty de encaje" class="rps-img-cover">
+                        <div class="product-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                            <button class="wishlist-btn">❤</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title rps-text-responsive-lg">Panty High Waist</h3>
+                        <p class="product-description rps-text-responsive-sm">Encaje italiano con diseño high waist moldeador</p>
+                        <div class="product-price">
+                            <span class="current-price rps-text-responsive-lg">$28.000</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #000;"></span>
+                            <span class="color-dot" style="background: #ff6b88;"></span>
+                            <span class="color-dot" style="background: #fff;"></span>
+                        </div>
+                        <button class="add-to-cart-btn shimmer">Añadir al Carrito</button>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card">
+                    <div class="product-badge">Oferta</div>
+                    <div class="product-image">
+                        <img src="https://images.unsplash.com/photo-1583496661160-fb5886a13d77?ixlib=rb-4.0.3" alt="Body elegante" class="rps-img-cover">
+                        <div class="product-overlay">
+                            <button class="quick-view">Vista Rápida</button>
+                            <button class="wishlist-btn">❤</button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title rps-text-responsive-lg">Body Ajustable</h3>
+                        <p class="product-description rps-text-responsive-sm">Body de encaje con apertura en la entrepierna</p>
+                        <div class="product-price">
+                            <span class="current-price rps-text-responsive-lg">$52.000</span>
+                            <span class="original-price rps-text-responsive-sm">$68.000</span>
+                        </div>
+                        <div class="product-colors">
+                            <span class="color-dot" style="background: #2c3e50;"></span>
+                            <span class="color-dot" style="background: #8b4513;"></span>
+                            <span class="color-dot" style="background: #ff6b88;"></span>
+                        </div>
+                        <button class="add-to-cart-btn shimmer">Añadir al Carrito</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Banner Promocional -->
+        <div class="promo-banner rps-promo-banner-responsive">
+            <div class="promo-content">
+                <span class="promo-tag">Oferta Especial</span>
+                <h2 class="rps-text-responsive-2xl">3x2 en Toda la Lencería</h2>
+                <p class="rps-text-responsive-base">Solo por tiempo limitado - No te quedes sin tu colección</p>
+                <button class="promo-btn">Aprovechar Oferta</button>
+            </div>
+            <div class="promo-timer">
+                <div class="timer-item">
+                    <span class="timer-number rps-text-responsive-xl">02</span>
+                    <span class="timer-label">Días</span>
+                </div>
+                <div class="timer-item">
+                    <span class="timer-number rps-text-responsive-xl">12</span>
+                    <span class="timer-label">Horas</span>
+                </div>
+                <div class="timer-item">
+                    <span class="timer-number rps-text-responsive-xl">45</span>
+                    <span class="timer-label">Minutos</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sección de Beneficios -->
+        <div class="luxury-products-grid">
+            <div class="section-header" id="section-header">
+                <h2 class="rps-text-responsive-2xl">¿Por Qué Elegir Nuestra Colección?</h2>
+                <p class="rps-text-responsive-base">Calidad y diseño en cada detalle</p>
+            </div>
+            <div class="featured-categories rps-grid-auto-fit">
+                <div class="category-card" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="category-content">
+                        <h3><i class="fas fa-gem"></i> Calidad Premium</h3>
+                        <p>Telas de primera calidad importadas de Europa</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <div class="category-content">
+                        <h3><i class="fas fa-heart"></i> Diseño Exclusivo</h3>
+                        <p>Diseños únicos creados por expertos en moda íntima</p>
+                    </div>
+                </div>
+                <div class="category-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <div class="category-content">
+                        <h3><i class="fas fa-shield-alt"></i> Garantía</h3>
+                        <p>30 días de garantía en todos nuestros productos</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="rps-footer-responsive">
+        <div class="container">
+            <div class="footer-content rps-footer-grid-responsive">
+                <div class="footer-column">
+                    <h3 class="rps-text-responsive-lg">ÉLITE MODA</h3>
+                    <p class="rps-text-responsive-sm">Moda exclusiva para clientes distinguidos. Calidad, estilo y sofisticación en cada prenda.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/@yennibel.camino/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a href="https://www.instagram.com/yencava/" target="_blank"><i class="fab fa-instagram"></i></a>
+                        <a href="https://www.pinterest.com/yencava/" target="_blank"><i class="fab fa-pinterest-p"></i></a>
+                        <a href="https://www.threads.net/tu_usuario" class="social-link threads-btn" target="_blank"><i class="fa-brands fa-threads"></i></a>
+                        <a href="https://wa.me/5804163034250" class="social-link" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3 class="rps-text-responsive-lg">Enlaces Rápidos</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="Colecciones.html">Colecciones</a></li>
+                        <li><a href="Nosotros.html">Nuestra Dedicatoria</a></li>
+                        <li><a href="https://wa.me/5804163034250" target="_blank">Contacto WhatsApp</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="rps-text-responsive-lg">Servicio al Cliente</h3>
+                    <ul class="footer-links">
+                        <li><a href="PregunFrec.html">Preguntas Frecuentes</a></li>
+                        <li><a href="EnviosyDevoluc.html">Envíos y Entregas</a></li>
+                        <li><a href="EnviosyDevoluc.html">Devoluciones</a></li>
+                        <li><a href="guiadetallas.html">Guía de Tallas</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3 class="rps-text-responsive-lg">Contacto</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Carrera 15 #88-64, Bogotá</li>
+                        <li><i class="fas fa-phone"></i> +57 1 744 8000</li>
+                        <li><i class="fas fa-envelope"></i> info@elitemoda.com</li>
+                        <li><i class="fas fa-clock"></i> Lun - Vie: 9:00 - 19:00</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="copyright">
+                <p class="rps-text-responsive-sm">&copy; 2023 ÉLITE MODA. Todos los derechos reservados.</p>
+                <div class="legal-links">
+                    <a href="PoliticadePrivacidad.html">Política de Privacidad</a>
+                    <span class="separator">|</span>
+                    <a href="TerminosyCondiciones.html">Términos y Condiciones</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="js/MenuMovilOpcional.js"></script>
+    <script src="js/Responsive.js"></script>
+    <script src="js/rps-animaciones.js"></script>
+    <script src="js/rps-component-iteractivos.js"></script>
+    <script src="js/rps-viewport.js"></script>
+
+    <script>
+        // Control del menú hamburguesa - VERSIÓN CORREGIDA
+        document.addEventListener('DOMContentLoaded', function() {
+            const menuToggle = document.getElementById('menuToggle');
+            const navMenu = document.getElementById('navMenu');
+            const overlay = document.getElementById('overlay');
+            const body = document.body;
+
+            // Alternar menú
+            menuToggle.addEventListener('click', function() {
+                this.classList.toggle('active');
+                navMenu.classList.toggle('active');
+                overlay.classList.toggle('active');
+                body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+            });
+
+            // Cerrar menú al hacer clic en un enlace
+            navMenu.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', function() {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    overlay.classList.remove('active');
+                    body.style.overflow = '';
+                });
+            });
+
+            // Cerrar menú al hacer clic en el overlay
+            overlay.addEventListener('click', function() {
+                menuToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+                overlay.classList.remove('active');
+                body.style.overflow = '';
+            });
+
+            // Cerrar menú con tecla Escape
+            document.addEventListener('keydown', function(event) {
+                if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    overlay.classList.remove('active');
+                    body.style.overflow = '';
+                }
+            });
+
+            // Control de botones flotantes
+            const floatingButtons = document.querySelectorAll('.floating-button');
+            let scrollTimeout;
+            let isScrolling = false;
+
+            floatingButtons.forEach(button => {
+                button.classList.add('visible');
+            });
+
+            window.addEventListener('scroll', () => {
+                isScrolling = true;
+                
+                floatingButtons.forEach(button => {
+                    if (!button.matches(':hover')) {
+                        button.classList.remove('visible');
+                        button.classList.add('hidden');
+                    }
+                });
+                
+                clearTimeout(scrollTimeout);
+                
+                scrollTimeout = setTimeout(() => {
+                    isScrolling = false;
+                    floatingButtons.forEach(button => {
+                        if (!button.matches(':hover')) {
+                            button.classList.remove('hidden');
+                            button.classList.add('visible');
+                        }
+                    });
+                }, 800);
+            });
+
+            floatingButtons.forEach(button => {
+                button.addEventListener('mouseenter', () => {
+                    button.classList.remove('hidden');
+                    button.classList.add('visible');
+                    
+                    if (button.id === 'whatsappButton') {
+                        button.style.animationPlayState = 'paused';
+                    }
+                });
+
+                button.addEventListener('mouseleave', () => {
+                    if (isScrolling) {
+                        button.classList.remove('visible');
+                        button.classList.add('hidden');
+                    }
+                    
+                    if (button.id === 'whatsappButton') {
+                        button.style.animationPlayState = 'running';
+                    }
+                });
+            });
+
+            // Botón de inicio con doble función
+            const backToTopButton = document.getElementById('backToTop');
+            
+            if (backToTopButton) {
+                backToTopButton.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    const currentScrollPosition = window.pageYOffset || document.documentElement.scrollTop;
+                    
+                    if (currentScrollPosition === 0) {
+                        // Si estamos en la parte superior, ir al index.html
+                        window.location.href = 'index.html';
+                    } else {
+                        // Si no, hacer scroll to top
+                        window.scrollTo({
+                            top: 0,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            }
+
+            // Detectar cambios de orientación y redimensionado
+            window.addEventListener('orientationchange', function() {
+                setTimeout(() => {
+                    if (window.innerWidth > 1024 && navMenu.classList.contains('active')) {
+                        menuToggle.classList.remove('active');
+                        navMenu.classList.remove('active');
+                        overlay.classList.remove('active');
+                        body.style.overflow = '';
+                    }
+                }, 300);
+            });
+
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 1024 && navMenu.classList.contains('active')) {
+                    menuToggle.classList.remove('active');
+                    navMenu.classList.remove('active');
+                    overlay.classList.remove('active');
+                    body.style.overflow = '';
+                }
+            });
+
+            // Efecto de aparición escalonada para productos
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.animation = 'fadeUp 0.6s ease forwards';
+                        entry.target.style.animationDelay = (Math.random() * 0.5) + 's';
+                    }
+                });
+            });
+
+            document.querySelectorAll('.product-card').forEach(card => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                observer.observe(card);
+            });
+
+            // Animación para los botones de llamada a la acción
+            document.querySelectorAll('.cta-btn, .promo-btn, .add-to-cart-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    this.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 150);
+                });
+            });
+
+            // Efecto Parallax
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const parallax = document.querySelector('.parallax-bg');
+                if (parallax) {
+                    parallax.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+
+            // Navegación suave para enlaces internos
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    
+                    const targetId = this.getAttribute('href');
+                    if (targetId === '#') return;
+                    
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        const headerHeight = document.querySelector('.header').offsetHeight;
+                        const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - headerHeight - 20;
+                        
+                        window.scrollTo({
+                            top: targetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
